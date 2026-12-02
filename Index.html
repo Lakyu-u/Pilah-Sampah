@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pilah Sampah</title>
+  
+  <style>
+    :root {
+      --bg: #dfe9f7;
+      --ink: #14284b;
+      --card: #fff;
+      --muted: #506487;
+      --ok: #1f8f4e;
+      --bad: #d03a26;
+      --navy: #14336b;
+      --yel: #ffd21f;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121b2e;
+        --ink: #e8eefb;
+        --card: #1f2c47;
+        --muted: #9fb1d3;
+        --ok: #5fd08f;
+        --bad: #ff7d68;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #121b2e;
+      --ink: #e8eefb;
+      --card: #1f2c47;
+      --muted: #9fb1d3;
+      --ok: #5fd08f;
+      --bad: #ff7d68;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+
+    body {
+      background: linear-gradient(180deg, rgba(110, 150, 230, .22), rgba(255, 255, 255, 0) 60%), var(--bg);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 34%;
+      height: 62%;
+      background: linear-gradient(115deg, rgba(255, 255, 255, .45) 0 35%, rgba(255, 255, 255, .15) 35% 60%, rgba(255, 255, 255, .35) 60%);
+      border-right: 6px solid rgba(255, 255, 255, .5);
+      pointer-events: none;
+    }
+
+    .plant {
+      position: fixed;
+      font-size: 64px;
+      bottom: 34%;
+      pointer-events: none;
+    }
+    .plant.l { left: 2px; }
+    .plant.r { right: 2px; }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      min-height: calc(100vh - 24px);
+    }
+
+    .title {
+      text-align: center;
+      line-height: 1;
+    }
+    .title .a {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 3px 0 #14336b, 0 0 12px rgba(20, 51, 107, .5);
+    }
+    .title .b {
+      display: block;
+      font-size: 44px;
+      font-weight: 900;
+      color: #ffd21f;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 0 #b88a00, 0 0 14px rgba(20, 51, 107, .45);
+    }
+    .title .c {
+      display: inline-block;
+      margin-top: 4px;
+      background: #14336b;
+      color: #fff;
+      font-weight: 900;
+      font-size: 17px;
+      padding: 3px 16px;
+      border-radius: 8px;
+      border: 2px solid #4a73c4;
+    }
+    .title .d {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 6px auto 0;
+      background: var(--yel);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 3px 12px;
+      border-radius: 6px;
+    }
+
+    .hud {
+      display: flex;
+      gap: 8px;
+    }
+    .note {
+      flex: 1;
+      background: var(--card);
+      border-radius: 8px;
+      padding: 5px 10px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
+    }
+    .note small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .note b { font-size: 22px; }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 190px;
+    }
+    #msg {
+      min-height: 24px;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 8px;
+    }
+    #msg.ok { color: var(--ok); }
+    #msg.bad { color: var(--bad); }
+
+    #item {
+      width: 160px;
+      padding: 16px 10px;
+      background: var(--card);
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #item.drag {
+      cursor: grabbing;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, .28);
+      position: relative;
+      z-index: 5;
+    }
+    #item.back { transition: transform .2s; }
+    #item .e { font-size: 64px; line-height: 1.1; }
+    #item .n { font-size: 17px; font-weight: 700; margin-top: 4px; }
+
+    .bins {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 6px 4px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .45));
+    }
+    .bin {
+      --c: #555;
+      --d: #333;
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: #fff;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+    .bin .lid {
+      height: 14px;
+      margin: 0 -3px;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--d);
+      position: relative;
+    }
+    .bin .lid::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      top: 4px;
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, .55);
+    }
+    .bin .bd {
+      background: var(--c);
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+      padding: 8px 2px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-height: 112px;
+      font-weight: 800;
+    }
+    .bin .wh {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-top: -6px;
+    }
+    .bin .wh::before, .bin .wh::after {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #222;
+      border: 2px solid #777;
+    }
+    .bin .i { font-size: 30px; }
+    .bin .l { font-size: 12px; }
+    .bin small {
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 1.2;
+      padding: 0 6px;
+    }
+    .bin kbd {
+      position: absolute;
+      top: -2px;
+      right: 5px;
+      font: inherit;
+      font-size: 11px;
+      opacity: .85;
+    }
+
+    #b-organik   { --c: #1d6fe5; --d: #0f4bb8; }
+    #b-anorganik { --c: #f2b01e; --d: #c98a0a; color: #33260a; }
+    #b-b3        { --c: #d63a2a; --d: #a52618; }
+    #b-residu    { --c: #737a83; --d: #565c64; }
+
+    @keyframes pulse { 50% { transform: scale(1.08); } }
+    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    .ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 26, 52, .88);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 24px;
+      z-index: 10;
+    }
+    .ov[hidden] { display: none; }
+    .ov h1 { margin: 0; font-size: 34px; }
+    .ov p { margin: 0; max-width: 32ch; line-height: 1.45; }
+
+    .ov button {
+      font: inherit;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 10px 28px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--yel);
+      color: var(--navy);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #b99a14;
+    }
+    .ov button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+    .who {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 260px;
+    }
+    .who input {
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 0;
+      width: 100%;
+      background: #fff;
+      color: #14284b;
+    }
+    .who input:focus-visible { outline: 3px solid var(--yel); }
+    
+    .err {
+      min-height: 18px;
+      color: #ffb4a8;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ov button.ghost {
+      background: transparent;
+      color: #fff;
+      box-shadow: none;
+      border: 2px solid rgba(255, 255, 255, .6);
+      font-size: 15px;
+      padding: 6px 14px;
+    }
+
+    #hist { background: #0e1a34; }
+
+    .hl {
+      width: 100%;
+      max-width: 360px;
+      max-height: 50vh;
+      overflow: auto;
+      text-align: left;
+      font-size: 14px;
+    }
+    .hl div {
+      display: flex;
+      gap: 10px;
+      padding: 7px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+    }
+    .hl div span:first-child { width: 28px; opacity: .7; }
+    .hl div span:last-child { opacity: .7; }
+
+    .sound-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bin.ok, .bin.bad { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="plant l">🪴</div>
+  <div class="plant r">🪴</div>
+
+  <div class="app">
+    <button id="sound-btn" class="sound-toggle" title="Musik On/Off">🔊</button>
+
+    <div class="title">
+      <span class="a">4 JENIS</span>
+      <span class="b">SAMPAH</span>
+      <span class="c">DI PABRIK</span>
+      <span class="d">Biar nggak salah buang!</span>
+    </div>
+
+    <div class="hud">
+      <div class="note"><small>Skor</small><b id="sc">0</b></div>
+      <div class="note"><small>Waktu</small><b id="tm">60</b></div>
+      <div class="note"><small>Terbaik</small><b id="bs">0</b></div>
+    </div>
+
+    <div class="stage">
+      <div id="msg" aria-live="polite">Seret sampah ke tempat yang benar</div>
+      <div id="item" role="img">
+        <div class="e"></div>
+        <div class="n"></div>
+      </div>
+    </div>
+
+    <div class="bins">
+      <button class="bin" id="b-organik" data-k="organik">
+        <kbd>1</kbd>
+        <span class="lid"></span>
+        <span class="bd">
+          <span class="i">🌱</span>
+          <span class="l">ORGANIK</span>
+          <small>sisa makanan, daun, ampas</small>
+        </span>
+        <span class="wh"></span>
+      </button>
+
+      <button class="bin" id="b-anorganik" data-k="anorganik">
+        <kbd>2</kbd>
+        <span class="lid"></span>
+        <span class="bd">
+          <span class="i">♻️</span>
+          <span class="l">ANORGANIK</span>
+          <small>plastik, kertas, kaleng, kaca</small>
+        </span>
+        <span class="wh"></span>
+      </button>
+
+      <button class="bin" id="b-b3" data-k="b3">
+        <kbd>3</kbd>
+        <span class="lid"></span>
+        <span class="bd">
+          <span class="i">☠️</span>
+          <span class="l">B3</span>
+          <small>baterai, lampu, kartrid</small>
+        </span>
+        <span class="wh"></span>
+      </button>
+
+      <button class="bin" id="b-residu" data-k="residu">
+        <kbd>4</kbd>
+        <span class="lid"></span>
+        <span class="bd">
+          <span class="i">🗑️</span>
+          <span class="l">RESIDU</span>
+          <small>sulit didaur ulang</small>
+        </span>
+        <span class="wh"></span>
+      </button>
+    </div>
+
+    <div class="ov" id="ov">
+      <h1 id="ot">Pilah Sampah</h1>
+      <p id="op">Seret tiap sampah ke tempat sampah yang benar, atau ketuk tempat sampahnya. Benar +1 poin, salah −1 poin. Waktumu 60 detik.</p>
+      
+      <div class="who">
+        <input id="nm" placeholder="Nama" maxlength="30" autocomplete="off" aria-label="Nama">
+        <input id="dp" list="dl" placeholder="Departemen" maxlength="30" autocomplete="off" aria-label="Departemen">
+        <datalist id="dl">
+          <option value="ACCOUNTING"></option>
+          <option value="BOD"></option>
+          <option value="CORPORATE PLANING"></option>
+          <option value="CR"></option>
+          <option value="EXIM"></option>
+          <option value="HRGA"></option>
+          <option value="LOGISTIK"></option>
+          <option value="MAINTENANCE"></option>
+          <option value="PRODUKSI"></option>
+          <option value="SALES"></option>
+          <option value="QC / QA"></option>
+        </datalist>
+      </div>
+
+      <div class="err" id="err" aria-live="polite"></div>
+      <button id="go">Mulai</button>
+
+      <div class="row">
+        <button class="ghost" id="hs">🏆 Papan Skor Keseluruhan</button>
+      </div>
+
+      <div class="ov" id="hist" hidden>
+        <h1 id="ht">Papan Skor</h1>
+        <div class="hl" id="hl"></div>
+        <button id="hx">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. INTEGRASI GOOGLE FORM
+       ========================================================= */
+    const FORM_URL   = "https://docs.google.com/forms/d/e/1FAIpQLSfhQ9C5yEX6mQiCh7gGESDItR74teDz-MvVkqIUO9jC0W34AA/formResponse";
+    const ENTRY_NAMA = "entry.650588641";  
+    const ENTRY_DEPT = "entry.334833673";  
+    const ENTRY_SKOR = "entry.1825436246"; 
+
+    /* ---------------------------------------------------------
+       2. EFEK SUARA VOICEOVER & BGM MP3 (DIRECT BASE64 INLINE)
+       --------------------------------------------------------- */
+    let bgmAudio = new Audio();
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.4;
+    
+    let isBgmReady = false;
+    let isMuted = false;
+
+    // Load data audio saat halaman dimuat
+    function loadAudioData() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(base64Data) {
+            if (base64Data) {
+              bgmAudio.src = base64Data;
+              isBgmReady = true;
+              console.log("BGM Siap 100%!");
+              if (playing && !isMuted) bgmAudio.play();
+            } else {
+              console.error("File BGM_GAME.MP3 tidak ditemukan di Drive!");
+            }
+          })
+          .getBgmBase64();
+      }
+    }
+
+    // VOICEOVER SPEECH SYNTHESIS (SUARA GOOGLE)
+    function speakText(text) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      utterance.volume = 1.0;
+      utterance.rate = 1.3;
+      utterance.pitch = 1.2;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playOkSound() {
+      speakText("BAGUS!!!");
+    }
+
+    function playBadSound() {
+      speakText("JANGAN SEMBARANGAN BUANG");
+    }
+
+    function startBGM() {
+      if (isMuted) return;
+      if (isBgmReady && bgmAudio.src) {
+        bgmAudio.currentTime = 0;
+        bgmAudio.play().catch(e => console.log("Audio ditahan browser:", e));
+      }
+    }
+
+    function stopBGM() {
+      if (bgmAudio.src) {
+        bgmAudio.pause();
+        bgmAudio.currentTime = 0;
+      }
+    }
+
+    document.getElementById('sound-btn').onclick = () => {
+      isMuted = !isMuted;
+      document.getElementById('sound-btn').textContent = isMuted ? '🔇' : '🔊';
+      if (isMuted) {
+        stopBGM();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } else if (playing) {
+        startBGM();
+      }
+    };
+
+    // Jalankan pengunduhan data audio di latar belakang begitu web dibuka
+    loadAudioData();
+
+    /* ---------------------------------------------------------
+       3. DATABASE ITEM SAMPAH
+       --------------------------------------------------------- */
+    const ITEMS = [
+      ['🍌', 'Kulit pisang', 'organik'], ['🍎', 'Bonggol apel', 'organik'], ['🥚', 'Cangkang telur', 'organik'], 
+      ['🥬', 'Sisa sayur', 'organik'], ['🍞', 'Roti basi', 'organik'], ['🍂', 'Daun kering', 'organik'], 
+      ['🫖', 'Ampas teh', 'organik'], ['🫘', 'Ampas kopi', 'organik'], ['🍚', 'Sisa nasi', 'organik'], 
+      ['🌿', 'Ranting', 'organik'], ['🥕', 'Kulit wortel', 'organik'], ['🍊', 'Kulit jeruk', 'organik'], 
+      ['🍉', 'Kulit semangka', 'organik'], ['🌽', 'Tongkol jagung', 'organik'], ['🥔', 'Kulit kentang', 'organik'], 
+      ['🥭', 'Kulit mangga', 'organik'], ['🐟', 'Tulang ikan', 'organik'], ['🌸', 'Bunga layu', 'organik'],
+
+      ['🥤', 'Botol plastik', 'anorganik'], ['🥫', 'Kaleng minuman', 'anorganik'], ['📄', 'Kertas HVS', 'anorganik'], 
+      ['📦', 'Kardus', 'anorganik'], ['🍾', 'Botol kaca', 'anorganik'], ['☕', 'Gelas kertas kopi', 'anorganik'], 
+      ['📰', 'Koran bekas', 'anorganik'], ['🧴', 'Botol sampo', 'anorganik'], ['🥛', 'Gelas plastik', 'anorganik'], 
+      ['🗞️', 'Majalah bekas', 'anorganik'], ['📓', 'Buku tulis bekas', 'anorganik'], ['🛍️', 'Kantong plastik', 'anorganik'], 
+      ['🍯', 'Toples kaca', 'anorganik'], ['✉️', 'Amplop', 'anorganik'], ['📎', 'Klip kertas', 'anorganik'],
+
+      ['🔋', 'Baterai', 'b3'], ['💡', 'Lampu neon', 'b3'], ['🖨️', 'Kartrid printer', 'b3'], 
+      ['💊', 'Obat kedaluwarsa', 'b3'], ['🛢️', 'Oli bekas', 'b3'], ['🧪', 'Bahan kimia', 'b3'], 
+      ['🌡️', 'Termometer raksa', 'b3'], ['💉', 'Jarum suntik bekas', 'b3'], ['📱', 'HP rusak', 'b3'], 
+      ['🎨', 'Cat bekas', 'b3'], ['🦟', 'Obat nyamuk semprot', 'b3'], ['🔦', 'Baterai senter', 'b3'],
+
+      ['🧻', 'Tisu kotor', 'residu'], ['🍿', 'Sachet snack', 'residu'], ['🥡', 'Styrofoam makanan', 'residu'], 
+      ['🧦', 'Kaus kaki bekas', 'residu'], ['🪥', 'Sikat gigi', 'residu'], ['🩴', 'Sandal rusak', 'residu'], 
+      ['🩹', 'Plester bekas', 'residu'], ['🧽', 'Spons bekas', 'residu'], ['🎈', 'Balon pecah', 'residu'], 
+      ['🍬', 'Bungkus permen', 'residu'], ['🧹', 'Sapu rusak', 'residu'], ['🧾', 'Struk belanja', 'residu']
+    ];
+
+    const NAMES = { organik: 'Organik', anorganik: 'Anorganik', b3: 'B3', residu: 'Residu' };
+    const $ = id => document.getElementById(id);
+    const item = $('item');
+    const bins = [...document.querySelectorAll('.bin')];
+
+    let score = 0, end = 0, cur = null, playing = false, bag = [], timer = null, best = 0, locked = false;
+    let me = { n: '', d: '' };
+
+    try {
+      best = +localStorage.getItem('ps-best') || 0;
+    } catch (e) {}
+    $('bs').textContent = best;
+
+    $('nm').value = '';
+    $('dp').value = '';
+
+    function next() {
+      if (!bag.length) {
+        bag = ITEMS.slice().sort(() => Math.random() - .5);
+        if (cur && bag[bag.length - 1] === cur) bag.reverse();
+      }
+      cur = bag.pop();
+      item.querySelector('.e').textContent = cur[0];
+      item.querySelector('.n').textContent = cur[1];
+      item.setAttribute('aria-label', cur[1]);
+      item.style.transform = '';
+      locked = false;
+    }
+
+    function start() {
+      score = 0;
+      bag = [];
+      playing = true;
+      end = Date.now() + 60000;
+      $('sc').textContent = 0;
+      $('ov').hidden = true;
+      setMsg('Seret sampah ke tempat yang benar', '');
+      next();
+      clearInterval(timer);
+      timer = setInterval(tick, 100);
+      tick();
+      startBGM(); 
+    }
+
+    function tick() {
+      const t = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      $('tm').textContent = t;
+      if (t <= 0) finish();
+    }
+
+    function finish() {
+      clearInterval(timer);
+      playing = false;
+      stopBGM(); 
+
+      const nb = score > best && score > 0;
+      if (nb) {
+        best = score;
+        try { localStorage.setItem('ps-best', best); } catch (e) {}
+      }
+      $('bs').textContent = best;
+      $('ot').textContent = 'Skor: ' + score;
+      $('op').textContent = nb ? 'Rekor baru! Kamu jago memilah.' : score >= 15 ? 'Hebat! Skor terbaikmu ' + best + '.' : 'Skor terbaikmu ' + best + '. Coba lagi dan kalahkan!';
+      $('go').textContent = 'Main lagi';
+      
+      saveScore();
+      
+      $('nm').value = '';
+      $('dp').value = '';
+      
+      $('ov').hidden = false;
+    }
+
+    function setMsg(t, c) {
+      const m = $('msg');
+      m.textContent = t;
+      m.className = c;
+    }
+
+    function answer(k) {
+      if (!playing || locked) return;
+      locked = true;
+      const ok = cur[2] === k;
+      const b = $('b-' + k);
+
+      if (ok) playOkSound();
+      else playBadSound();
+
+      score += ok ? 1 : -1;
+      $('sc').textContent = score;
+
+      setMsg(ok ? 'Benar! +1' : 'Salah! −1. ' + cur[1] + ' masuk ke ' + NAMES[cur[2]], ok ? 'ok' : 'bad');
+
+      b.classList.remove('ok', 'bad');
+      void b.offsetWidth;
+      b.classList.add(ok ? 'ok' : 'bad');
+
+      setTimeout(() => b.classList.remove('ok', 'bad'), 400);
+
+      item.style.transform = 'scale(.6)';
+      item.style.opacity = '0';
+
+      setTimeout(() => {
+        item.style.opacity = '';
+        if (playing) next();
+      }, ok ? 120 : 600);
+    }
+
+    let ox = 0, oy = 0, dragging = false;
+
+    function binAt(x, y) {
+      return bins.find(b => {
+        const r = b.getBoundingClientRect();
+        return x >= r.left - 3 && x <= r.right + 3 && y >= r.top - 30 && y <= r.bottom + 6;
+      });
+    }
+
+    item.addEventListener('pointerdown', e => {
+      if (!playing || locked) return;
+      dragging = true;
+      item.setPointerCapture(e.pointerId);
+      ox = e.clientX;
+      oy = e.clientY;
+      item.classList.remove('back');
+      item.classList.add('drag');
+    });
+
+    item.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      item.style.transform = 'translate(' + (e.clientX - ox) + 'px,' + (e.clientY - oy) + 'px) scale(1.05)';
+      const h = binAt(e.clientX, e.clientY);
+      bins.forEach(b => b.classList.toggle('hot', b === h));
+    });
+
+    item.addEventListener('pointerup', e => {
+      if (!dragging) return;
+      dragging = false;
+      item.classList.remove('drag');
+      const h = binAt(e.clientX, e.clientY);
+      bins.forEach(b => b.classList.remove('hot'));
+      if (h) answer(h.dataset.k);
+      else {
+        item.classList.add('back');
+        item.style.transform = '';
+      }
+    });
+
+    item.addEventListener('pointercancel', () => {
+      dragging = false;
+      item.classList.remove('drag');
+      item.classList.add('back');
+      item.style.transform = '';
+      bins.forEach(b => b.classList.remove('hot'));
+    });
+
+    bins.forEach(b => b.addEventListener('click', () => answer(b.dataset.k)));
+
+    document.addEventListener('keydown', e => {
+      const k = { '1': 'organik', '2': 'anorganik', '3': 'b3', '4': 'residu' }[e.key];
+      if (k) answer(k);
+    });
+
+    $('go').onclick = () => {
+      const n = $('nm').value.trim();
+      const d = $('dp').value.trim();
+      if (!n || !d) {
+        $('err').textContent = 'Isi nama dan departemen dulu ya.';
+        (n ? $('dp') : $('nm')).focus();
+        return;
+      }
+      $('err').textContent = '';
+      me = { n, d };
+      start();
+    };
+
+    ['nm', 'dp'].forEach(i => $(i).addEventListener('keydown', e => {
+      if (e.key === 'Enter') $('go').click();
+    }));
+
+    function saveScore() {
+      if (!me.n) return;
+
+      if (FORM_URL && ENTRY_NAMA && ENTRY_DEPT && ENTRY_SKOR) {
+        const bodyData = new URLSearchParams();
+        bodyData.append(ENTRY_NAMA, me.n);
+        bodyData.append(ENTRY_DEPT, me.d);
+        bodyData.append(ENTRY_SKOR, score);
+
+        fetch(FORM_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: bodyData.toString()
+        }).then(() => console.log("Berhasil terkirim ke Google Form!"))
+          .catch(e => console.error("Gagal kirim ke Google Form:", e));
+      }
+    }
+
+    function rows(list) {
+      const box = $('hl');
+      box.textContent = '';
+      if (!list || !list.length) {
+        box.textContent = 'Belum ada data skor.';
+        return;
+      }
+      list.forEach((r, i) => {
+        const row = document.createElement('div');
+        [
+          '#' + (i + 1),
+          r.n + ' (' + r.d + ')',
+          String(r.s),
+          r.t || ''
+        ].forEach((c, j) => {
+          const s = document.createElement('span');
+          s.textContent = c;
+          if (j === 1) s.style.flex = '1';
+          row.appendChild(s);
+        });
+        box.appendChild(row);
+      });
+    }
+
+    function openHist() {
+      $('hist').hidden = false;
+      $('ht').textContent = '🏆 Papan Skor';
+      $('hl').textContent = 'Memuat data dari server...';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(data) { rows(data); })
+          .withFailureHandler(function() { $('hl').textContent = 'Gagal memuat papan skor.'; })
+          .getLeaderboard();
+      } else {
+        $('hl').textContent = 'Papan skor global aktif saat dimainkan di Web App Apps Script.';
+      }
+    }
+
+    $('hs').onclick = openHist;
+    $('hx').onclick = () => { $('hist').hidden = true; };
+
+    next();
+    fetchDriveAudio(); // Panggil pengunduhan URL BGM saat halaman pertama kali dibuka
+  </script>
+
+</body>
+</html>

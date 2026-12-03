@@ -12,7 +12,7 @@
 
 ## 📌 Tentang Project
 
-**Pilah-Sampah** adalah game edukasi edukatif berbasis web yang dirancang khusus untuk meningkatkan kesadaran memilah sampah (Organik, Anorganik, B3, dan Residu). Game ini dibangun dengan antarmuka yang sangat responsif, energetik dengan nuansa visual **BIGBANG MADE Series** (Merah, Kuning, Biru Tua), serta dilengkapi efek suara interaktif.
+**Pilah-Sampah** adalah game edukasi berbasis web yang dirancang khusus untuk meningkatkan kesadaran memilah sampah (Organik, Anorganik, B3, dan Residu). Game ini dibangun dengan antarmuka yang responsif, energetik dengan nuansa visual **BIGBANG BIIIG** (Merah, Kuning, Biru Tua), serta dilengkapi efek suara interaktif.
 
 Project ini mengombinasikan **Frontend HTML/CSS/JS murni** yang disajikan melalui **Google Apps Script (GAS) Web App**, dan terintegrasi secara *real-time* ke **Google Forms** sebagai backend penyimpan skor & papan peringkat.
 
@@ -20,8 +20,7 @@ Project ini mengombinasikan **Frontend HTML/CSS/JS murni** yang disajikan melalu
 
 ## ✨ Fitur Utama
 
-- 🎨 **BIGBANG Pop-Art Visual Theme**: Tampilan kontras tinggi dengan typography tebal dan efek glowing yang *eye-catching*.
-- 📱 **100% Mobile Responsive (Fit Viewport)**: Menggunakan manipulasi CSS dvh & `safe-area-inset` sehingga pas di berbagai layar HP (iOS Safari / Android Chrome) tanpa hambatan *scroll/overflow*.
+- 📱 **Mobile Responsive (Fit Viewport)**: Menggunakan manipulasi CSS dvh & `safe-area-inset` sehingga pas di berbagai layar HP (iOS Safari / Android Chrome) tanpa hambatan *scroll/overflow*.
 - 🔊 **Voiceover & Dynamic BGM**: Dilengkapi fitur Web Speech API yang mengucapkan balasan suara saat jawaban Benar/Salah, dipadu lagu latar BGM berulang.
 - ⚡ **Drag & Drop Multi-Touch Control**: Mekanisme seret item sampah yang smooth ke 4 jenis tong sampah dengan efek *highlight glowing*.
 - 📊 **Real-time Score Submission**: Terhubung otomatis menyetor Nama, Departemen, dan Skor pengguna ke Google Form/Sheets saat sesi permainan berakhir.

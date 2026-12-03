@@ -2,212 +2,245 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Pilah Sampah</title>
   
   <style>
     :root {
-      --bg: #dfe9f7;
-      --ink: #14284b;
-      --card: #fff;
-      --muted: #506487;
-      --ok: #1f8f4e;
-      --bad: #d03a26;
-      --navy: #14336b;
-      --yel: #ffd21f;
-      color-scheme: light;
+      --bg: #040a17;
+      --ink: #ffffff;
+      --card: #ffffff;
+      --muted: #8aa0c4;
+      --ok: #00e676;
+      --bad: #ff0033;
+      --bb-red: #ff0033;
+      --bb-yellow: #ffcc00;
+      --bb-blue: #0b224d;
+      color-scheme: dark;
       box-sizing: border-box;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #121b2e;
-        --ink: #e8eefb;
-        --card: #1f2c47;
-        --muted: #9fb1d3;
-        --ok: #5fd08f;
-        --bad: #ff7d68;
-        color-scheme: dark;
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #121b2e;
-      --ink: #e8eefb;
-      --card: #1f2c47;
-      --muted: #9fb1d3;
-      --ok: #5fd08f;
-      --bad: #ff7d68;
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
+    *, *::before, *::after { 
+      box-sizing: border-box; 
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
     }
 
+    /* KUNCI MUTLAK TERMASUK DALAM IFRAME APPS SCRIPT */
+    html, body {
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      overflow: hidden !important;
+      position: fixed !important;
+      inset: 0 !important;
+      touch-action: none !important;
+      overscroll-behavior: none !important;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* BACKGROUND */
     body {
-      background: linear-gradient(180deg, rgba(110, 150, 230, .22), rgba(255, 255, 255, 0) 60%), var(--bg);
+      background: radial-gradient(circle at 50% 30%, #0d2c63 0%, #061636 55%, #020714 100%);
       color: var(--ink);
       font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: env(safe-area-inset-top, 8px) 8px env(safe-area-inset-bottom, 8px) 8px;
     }
 
     body::before {
       content: "";
       position: fixed;
-      left: 0;
-      top: 0;
-      width: 34%;
-      height: 62%;
-      background: linear-gradient(115deg, rgba(255, 255, 255, .45) 0 35%, rgba(255, 255, 255, .15) 35% 60%, rgba(255, 255, 255, .35) 60%);
-      border-right: 6px solid rgba(255, 255, 255, .5);
+      inset: 0;
+      background: 
+        radial-gradient(circle at 12% 12%, rgba(255, 0, 51, 0.45), transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(255, 204, 0, 0.45), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(255, 0, 51, 0.35), transparent 50%),
+        radial-gradient(circle at 85% 82%, rgba(255, 204, 0, 0.3), transparent 45%);
       pointer-events: none;
+      z-index: 0;
     }
 
-    .plant {
-      position: fixed;
-      font-size: clamp(36px, 8vw, 64px);
-      bottom: 25%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .plant.l { left: -6px; }
-    .plant.r { right: -6px; }
-
+    /* CONTAINER UTAMA PRESI 100% CENTER DI SEMUA HP */
     .app {
       width: 100%;
-      max-width: 440px;
-      height: 100dvh;
-      max-height: 900px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      max-width: 390px;
+      height: 100%;
+      max-height: 100dvh;
+      margin: 0 auto !important;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: min(6px, 1vh);
+      padding: max(10px, env(safe-area-inset-top, 10px)) 12px max(10px, env(safe-area-inset-bottom, 10px)) 12px;
       position: relative;
-      padding: 8px 4px;
       z-index: 2;
     }
 
+    /* TYPOGRAPHY JUDUL */
     .title {
       text-align: center;
-      line-height: 1.05;
-      margin-top: 4px;
+      line-height: 1;
+      padding-top: 2px;
     }
     .title .a {
       display: block;
-      font-size: clamp(20px, 5.5vw, 28px);
+      font-size: clamp(13px, 3.6vw, 17px);
       font-weight: 900;
-      color: #fff;
-      text-shadow: 0 3px 0 #14336b, 0 0 12px rgba(20, 51, 107, .5);
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 0, 51, 0.95), 0 2px 0 #000;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
     .title .b {
       display: block;
-      font-size: clamp(32px, 9vw, 44px);
+      font-size: clamp(22px, 6.8vw, 32px);
       font-weight: 900;
-      color: #ffd21f;
-      letter-spacing: 1px;
-      text-shadow: 0 4px 0 #b88a00, 0 0 14px rgba(20, 51, 107, .45);
+      color: #ffcc00;
+      letter-spacing: 2px;
+      text-shadow: 0 0 16px rgba(255, 204, 0, 0.95), 0 3px 0 #ff0033;
+      text-transform: uppercase;
     }
     .title .c {
       display: inline-block;
       margin-top: 2px;
-      background: #14336b;
-      color: #fff;
+      background: linear-gradient(90deg, #ff0033, #ffcc00);
+      color: #040a17;
       font-weight: 900;
-      font-size: clamp(13px, 3.8vw, 17px);
-      padding: 2px 14px;
-      border-radius: 8px;
-      border: 2px solid #4a73c4;
+      font-size: clamp(10px, 2.6vw, 12px);
+      padding: 2px 10px;
+      border-radius: 5px;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 10px rgba(255, 204, 0, 0.75);
+      letter-spacing: 0.5px;
     }
     .title .d {
       display: block;
       width: max-content;
       max-width: 90%;
-      margin: 4px auto 0;
-      background: var(--yel);
-      color: var(--navy);
-      font-weight: 800;
-      font-size: clamp(11px, 3vw, 13px);
-      padding: 2px 10px;
-      border-radius: 6px;
+      margin: 2px auto 0;
+      background: #ffffff;
+      color: #ff0033;
+      font-weight: 900;
+      font-size: clamp(8.5px, 2.2vw, 10.5px);
+      padding: 1px 8px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
     }
 
+    /* HUD STATS & TOMBOL SUARA INTEGRASI DI BARIS HUD */
     .hud {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      align-items: center;
+      width: 100%;
     }
     .note {
       flex: 1;
-      background: var(--card);
+      background: rgba(7, 24, 56, 0.9);
+      border: 1.5px solid #ffcc00;
+      backdrop-filter: blur(6px);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 3px 4px;
       text-align: center;
-      box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
     .note small {
       display: block;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
-    .note b { font-size: clamp(18px, 5vw, 22px); }
+    .note b { font-size: clamp(14px, 3.8vw, 18px); color: #ffcc00; }
 
+    .sound-toggle {
+      background: rgba(255, 0, 51, 0.45);
+      border: 1.5px solid #ffcc00;
+      color: #fff;
+      font-size: 14px;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    /* STAGE PERMAINAN */
     .stage {
-      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 140px;
+      gap: min(8px, 1.5vh);
+      width: 100%;
+      height: 100%;
+      min-height: 0; 
     }
+
     #msg {
-      min-height: 20px;
-      font-size: clamp(13px, 3.5vw, 15px);
-      font-weight: 700;
+      min-height: 24px;
+      font-size: clamp(13px, 3.6vw, 16px);
+      font-weight: 900;
       text-align: center;
-      padding: 0 6px;
+      padding: 2px 6px;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 204, 0, 0.9), 0 2px 4px rgba(0,0,0,0.9);
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease-in-out;
     }
-    #msg.ok { color: var(--ok); }
-    #msg.bad { color: var(--bad); }
+    #msg.ok { 
+      color: #00e676; 
+      font-size: clamp(15px, 4.2vw, 19px);
+      text-shadow: 0 0 14px rgba(0, 230, 118, 0.95), 0 2px 4px #000;
+    }
+    #msg.bad { 
+      color: #ff0033; 
+      font-size: clamp(15px, 4.2vw, 19px);
+      text-shadow: 0 0 14px rgba(255, 0, 51, 0.95), 0 2px 4px #000;
+    }
 
     #item {
-      width: clamp(130px, 38vw, 160px);
-      padding: 12px 8px;
-      background: var(--card);
-      border-radius: 16px;
+      width: clamp(110px, 30vw, 140px);
+      padding: min(10px, 1.5vh) 6px;
+      background: linear-gradient(145deg, #ffffff, #f0f4f8);
+      border: 2.5px solid #ff0033;
+      border-radius: 14px;
       text-align: center;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 0, 51, 0.5);
       cursor: grab;
       touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
     }
     #item.drag {
       cursor: grabbing;
-      box-shadow: 0 10px 18px rgba(0, 0, 0, .28);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 204, 0, 0.95);
+      border-color: #ffcc00;
       position: relative;
       z-index: 5;
     }
     #item.back { transition: transform .2s; }
-    #item .e { font-size: clamp(48px, 14vw, 64px); line-height: 1.1; }
-    #item .n { font-size: clamp(14px, 4vw, 17px); font-weight: 700; margin-top: 2px; }
+    #item .e { font-size: clamp(36px, 9.5vw, 48px); line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25)); }
+    #item .n { font-size: clamp(12px, 3.2vw, 14.5px); font-weight: 900; margin-top: 3px; color: #061636; }
 
+    /* TEMPAT SAMPAH (FIXED: CENTER 100% DAN DIKASIH GAP/JARANG) */
     .bins {
+      width: 100%;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      padding: 6px 4px 4px;
+      gap: 6px;
+      padding: 6px 4px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .45));
+      background: rgba(7, 24, 56, 0.9);
+      border: 1.5px solid #ffcc00;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     }
     .bin {
       --c: #555;
@@ -223,56 +256,61 @@
       flex-direction: column;
       align-items: stretch;
       text-align: center;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
     .bin .lid {
-      height: 12px;
-      margin: 0 -2px;
-      border-radius: 5px 5px 2px 2px;
+      height: 8px;
+      margin: 0 -1px;
+      border-radius: 3px 3px 2px 2px;
       background: var(--d);
       position: relative;
+      transition: transform 0.15s ease;
     }
     .bin .lid::after {
       content: "";
       position: absolute;
       left: 20%;
       right: 20%;
-      top: 3px;
-      height: 4px;
+      top: 2px;
+      height: 2px;
       border-radius: 2px;
-      background: rgba(0, 0, 0, .55);
+      background: rgba(0, 0, 0, 0.6);
     }
     .bin .bd {
       background: var(--c);
       clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
-      padding: 6px 1px 10px;
+      padding: 4px 1px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 1px;
-      min-height: 95px;
+      min-height: clamp(65px, 10.5vh, 75px);
       font-weight: 800;
+      border-radius: 0 0 4px 4px;
+      transition: box-shadow 0.15s ease;
     }
     .bin .wh {
       display: flex;
       justify-content: space-between;
-      padding: 0 6px;
-      margin-top: -5px;
+      padding: 0 3px;
+      margin-top: -3px;
     }
     .bin .wh::before, .bin .wh::after {
       content: "";
-      width: 9px;
-      height: 9px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #222;
-      border: 2px solid #777;
+      background: #111;
+      border: 1.2px solid #555;
     }
-    .bin .i { font-size: clamp(22px, 6.5vw, 30px); }
-    .bin .l { font-size: clamp(10px, 2.8vw, 12px); }
+    .bin .i { font-size: clamp(16px, 4.2vw, 22px); }
+    .bin .l { font-size: clamp(8px, 2.1vw, 9.5px); letter-spacing: 0.5px; }
     .bin small {
-      font-weight: 400;
-      font-size: 9px;
-      line-height: 1.1;
-      padding: 0 2px;
+      font-weight: 600;
+      font-size: 7px;
+      line-height: 1.05;
+      padding: 0 1px;
+      opacity: 0.95;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -281,145 +319,151 @@
     .bin kbd {
       position: absolute;
       top: -2px;
-      right: 3px;
+      right: 2px;
       font: inherit;
-      font-size: 10px;
+      font-size: 7.5px;
       opacity: .85;
     }
 
     #b-organik   { --c: #1d6fe5; --d: #0f4bb8; }
-    #b-anorganik { --c: #f2b01e; --d: #c98a0a; color: #33260a; }
-    #b-b3        { --c: #d63a2a; --d: #a52618; }
-    #b-residu    { --c: #737a83; --d: #565c64; }
+    #b-anorganik { --c: #f2b01e; --d: #c98a0a; color: #3a2500; }
+    #b-b3        { --c: #ff0033; --d: #b30024; }
+    #b-residu    { --c: #6c757d; --d: #495057; }
 
+    .bin.hot {
+      transform: scale(1.08) translateY(-3px);
+      z-index: 10;
+      filter: drop-shadow(0 0 14px #ffcc00);
+    }
+    .bin.hot .lid {
+      transform: rotate(-18deg) translateY(-2px);
+    }
+    .bin.hot .bd {
+      outline: 2px solid #ffcc00;
+      outline-offset: 1px;
+    }
+
+    /* OVERLAY & MODAL (CARD POPUP RAPI DI TENGAH LAYAR) */
     .ov {
       position: absolute;
       inset: 0;
-      background: rgba(14, 26, 52, .92);
-      color: #fff;
-      border-radius: 12px;
+      background: rgba(2, 7, 18, 0.85);
+      backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      text-align: center;
       padding: 16px;
-      z-index: 10;
+      z-index: 50;
     }
     .ov[hidden] { display: none; }
-    .ov h1 { margin: 0; font-size: clamp(24px, 7vw, 34px); }
-    .ov p { margin: 0; max-width: 30ch; line-height: 1.35; font-size: clamp(13px, 3.6vw, 15px); }
+
+    .ov-card {
+      width: 100%;
+      max-width: 320px;
+      background: #040d21;
+      border: 2px solid #ff0033;
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(255, 0, 51, 0.4);
+    }
+
+    .ov h1 { margin: 0; font-size: clamp(22px, 6vw, 28px); color: #ffcc00; text-shadow: 0 0 12px rgba(255,204,0,0.8); }
+    .ov p { margin: 0; max-width: 26ch; line-height: 1.3; font-size: clamp(11.5px, 3.2vw, 13px); color: #e6f0ff; }
 
     .ov button {
       font: inherit;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 10px 24px;
+      font-weight: 900;
+      font-size: 14.5px;
+      padding: 9px 26px;
       border: 0;
       border-radius: 8px;
-      background: var(--yel);
-      color: var(--navy);
+      background: linear-gradient(135deg, #ffcc00, #ff9900);
+      color: #040a17;
       cursor: pointer;
-      box-shadow: 0 3px 0 #b99a14;
+      box-shadow: 0 4px 14px rgba(255, 204, 0, 0.6);
+      letter-spacing: 0.5px;
     }
-    .ov button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
     .who {
       display: flex;
       flex-direction: column;
       gap: 8px;
       width: 100%;
-      max-width: 250px;
+      max-width: 230px;
     }
     .who input, .who select {
       font: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border: 1.5px solid #ff0033;
       width: 100%;
-      background: #fff;
-      color: #14284b;
+      background: #ffffff;
+      color: #040a17;
       appearance: none;
       -webkit-appearance: none;
       cursor: pointer;
     }
     .who select {
-      background-image: url("data:image/svg+xml;utf8,<svg fill='%2314284b' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%23ff0033' height='18' viewBox='0 0 24 24' width='18' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
       background-repeat: no-repeat;
-      background-position: right 10px center;
-      padding-right: 30px;
+      background-position: right 8px center;
+      padding-right: 28px;
     }
-    .who input:focus-visible, .who select:focus-visible { outline: 3px solid var(--yel); }
-    
+
     .err {
-      min-height: 16px;
-      color: #ffb4a8;
+      min-height: 12px;
+      color: #ff5252;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 11.5px;
     }
 
     .row {
       display: flex;
-      gap: 8px;
+      gap: 5px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
     .ov button.ghost {
       background: transparent;
-      color: #fff;
+      color: #ffffff;
       box-shadow: none;
-      border: 2px solid rgba(255, 255, 255, .6);
-      font-size: 13px;
-      padding: 6px 12px;
+      border: 1.5px solid #ffcc00;
+      font-size: 11px;
+      padding: 5px 10px;
     }
 
-    #hist { background: #0e1a34; }
+    #hist .ov-card { max-width: 330px; }
 
     .hl {
       width: 100%;
-      max-width: 340px;
-      max-height: 45vh;
+      max-height: 35vh;
       overflow-y: auto;
       text-align: left;
-      font-size: 13px;
+      font-size: 11.5px;
+      touch-action: pan-y;
     }
     .hl div {
       display: flex;
-      gap: 8px;
-      padding: 6px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, .2);
+      gap: 5px;
+      padding: 4px 3px;
+      border-bottom: 1px solid rgba(255, 204, 0, 0.25);
     }
-    .hl div span:first-child { width: 24px; opacity: .7; }
+    .hl div span:first-child { width: 20px; opacity: .7; }
     .hl div span:last-child { opacity: .7; }
-
-    .sound-toggle {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(255,255,255,0.25);
-      border: none;
-      color: #fff;
-      font-size: 18px;
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
-      z-index: 20;
-    }
   </style>
 </head>
 <body>
 
-  <div class="plant l">🪴</div>
-  <div class="plant r">🪴</div>
-
   <div class="app">
-    <button id="sound-btn" class="sound-toggle" title="Musik On/Off">🔊</button>
-
     <div class="title">
       <span class="a">4 JENIS</span>
       <span class="b">SAMPAH</span>
@@ -431,10 +475,11 @@
       <div class="note"><small>Skor</small><b id="sc">0</b></div>
       <div class="note"><small>Waktu</small><b id="tm">60</b></div>
       <div class="note"><small>Terbaik</small><b id="bs">0</b></div>
+      <button id="sound-btn" class="sound-toggle" title="Musik On/Off">🔊</button>
     </div>
 
     <div class="stage">
-      <div id="msg" aria-live="polite">Seret sampah ke tempat yang benar</div>
+      <div id="msg" aria-live="polite">Buang Sampah Ke Tempat Yang Benar</div>
       <div id="item" role="img">
         <div class="e"></div>
         <div class="n"></div>
@@ -488,35 +533,39 @@
     </div>
 
     <div class="ov" id="ov">
-      <h1 id="ot">Pilah Sampah</h1>
-      <p id="op">Seret tiap sampah ke tempat sampah yang benar, atau ketuk tempat sampahnya. Benar +1 poin, salah −1 poin. Waktumu 60 detik.</p>
-      
-      <div class="who">
-        <input id="nm" placeholder="Nama" maxlength="30" autocomplete="off" aria-label="Nama">
-        <select id="dp" aria-label="Departemen">
-          <option value="" disabled selected hidden>Pilih Departemen</option>
-          <option value="ACCOUNTING">ACCOUNTING</option>
-          <option value="BOD">BOD</option>
-          <option value="CORPORATE PLANING">CORPORATE PLANING</option>
-          <option value="CR">CR</option>
-          <option value="EXIM">EXIM</option>
-          <option value="HRGA">HRGA</option>
-          <option value="LOGISTIK">LOGISTIK</option>
-          <option value="MAINTENANCE">MAINTENANCE</option>
-          <option value="PRODUKSI">PRODUKSI</option>
-          <option value="SALES">SALES</option>
-          <option value="QC / QA">QC / QA</option>
-        </select>
+      <div class="ov-card">
+        <h1 id="ot">Pilah Sampah</h1>
+        <p id="op">Buang tiap sampah ke tempat yang benar. Benar +1 poin, salah −1 poin. Waktumu 60 detik.</p>
+        
+        <div class="who">
+          <input id="nm" placeholder="Nama" maxlength="30" autocomplete="off" aria-label="Nama">
+          <select id="dp" aria-label="Departemen">
+            <option value="" disabled selected hidden>Pilih Departemen</option>
+            <option value="ACCOUNTING">ACCOUNTING</option>
+            <option value="BOD">BOD</option>
+            <option value="CORPORATE PLANING">CORPORATE PLANING</option>
+            <option value="CR">CR</option>
+            <option value="EXIM">EXIM</option>
+            <option value="HRGA">HRGA</option>
+            <option value="LOGISTIK">LOGISTIK</option>
+            <option value="MAINTENANCE">MAINTENANCE</option>
+            <option value="PRODUKSI">PRODUKSI</option>
+            <option value="SALES">SALES</option>
+            <option value="QC / QA">QC / QA</option>
+          </select>
+        </div>
+
+        <div class="err" id="err" aria-live="polite"></div>
+        <button id="go">Mulai</button>
+
+        <div class="row">
+          <button class="ghost" id="hs">🏆 Papan Skor Keseluruhan</button>
+        </div>
       </div>
+    </div>
 
-      <div class="err" id="err" aria-live="polite"></div>
-      <button id="go">Mulai</button>
-
-      <div class="row">
-        <button class="ghost" id="hs">🏆 Papan Skor Keseluruhan</button>
-      </div>
-
-      <div class="ov" id="hist" hidden>
+    <div class="ov" id="hist" hidden>
+      <div class="ov-card">
         <h1 id="ht">Papan Skor</h1>
         <div class="hl" id="hl"></div>
         <button id="hx">Tutup</button>
@@ -525,6 +574,12 @@
   </div>
 
   <script>
+    /* PEMBUNUH SCROLL & GESER PADA BROWSER MOBILE */
+    document.addEventListener('touchmove', function(e) {
+      if (e.target.closest('#hl')) return;
+      e.preventDefault();
+    }, { passive: false });
+
     /* =========================================================
        1. INTEGRASI GOOGLE FORM
        ========================================================= */
@@ -534,7 +589,7 @@
     const ENTRY_SKOR = "entry.1825436246"; 
 
     /* ---------------------------------------------------------
-       2. EFEK SUARA VOICEOVER & BGM MP3 (GITHUB RAW PRELOAD)
+       2. EFEK SUARA VOICEOVER & BGM MP3
        --------------------------------------------------------- */
     const BGM_URL = "https://raw.githubusercontent.com/Lakyu-u/Pilah-Sampah/main/etc/BGM_GAME.MP3";
 
@@ -542,12 +597,9 @@
     bgmAudio.src = BGM_URL;
     bgmAudio.preload = "auto";
     bgmAudio.loop = true;
-    
-    // Volume BGM 0.25 (25%) biar pas dan seimbang sama Voiceover
     bgmAudio.volume = 0.25; 
     let isMuted = false;
 
-    // Preload otomatis saat user pertama kali interaksi (klik/tap layar)
     const triggerAudioPreload = () => {
       bgmAudio.load();
       document.removeEventListener('pointerdown', triggerAudioPreload);
@@ -556,10 +608,9 @@
     document.addEventListener('pointerdown', triggerAudioPreload);
     document.addEventListener('keydown', triggerAudioPreload);
 
-    // VOICEOVER SPEECH SYNTHESIS (INSTAN & TERUKUR)
     function speakText(text, customRate = 1.3) {
       if (isMuted || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel(); // Cancel suara lama biar gak delay
+      window.speechSynthesis.cancel();
       
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'id-ID';
@@ -666,7 +717,7 @@
       end = Date.now() + 60000;
       $('sc').textContent = 0;
       $('ov').hidden = true;
-      setMsg('Seret sampah ke tempat yang benar', '');
+      setMsg('Buang Sampah Ke Tempat Yang Benar', '');
       next();
       clearInterval(timer);
       timer = setInterval(tick, 100);
@@ -721,7 +772,7 @@
       score += ok ? 1 : -1;
       $('sc').textContent = score;
 
-      setMsg(ok ? 'Benar! +1' : 'Salah! −1. ' + cur[1] + ' masuk ke ' + NAMES[cur[2]], ok ? 'ok' : 'bad');
+      setMsg(ok ? 'BENAR! +1' : 'SALAH! −1. (' + cur[1] + ' → ' + NAMES[cur[2]] + ')', ok ? 'ok' : 'bad');
 
       b.classList.remove('ok', 'bad');
       void b.offsetWidth;
@@ -743,7 +794,7 @@
     function binAt(x, y) {
       return bins.find(b => {
         const r = b.getBoundingClientRect();
-        return x >= r.left - 3 && x <= r.right + 3 && y >= r.top - 30 && y <= r.bottom + 6;
+        return x >= r.left - 5 && x <= r.right + 5 && y >= r.top - 40 && y <= r.bottom + 10;
       });
     }
 

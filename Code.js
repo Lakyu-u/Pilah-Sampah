@@ -1,8 +1,8 @@
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Pilah Sampah')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function getLeaderboard() {
@@ -25,20 +25,5 @@ function getLeaderboard() {
     return scores.slice(0, 10);
   } catch (e) {
     return [];
-  }
-}
-
-// FUNGSI UTAMA BGM 100% PASTI JALAN
-function getBgmBase64() {
-  try {
-    var files = DriveApp.getFilesByName("BGM_GAME.MP3");
-    if (files.hasNext()) {
-      var file = files.next();
-      var blob = file.getBlob();
-      return "data:" + blob.getContentType() + ";base64," + Utilities.base64Encode(blob.getBytes());
-    }
-    return null;
-  } catch (e) {
-    return null;
   }
 }

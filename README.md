@@ -30,7 +30,7 @@ Project ini mengombinasikan **Frontend HTML/CSS/JS murni** yang disajikan melalu
 
 ## 🛠️ Arsitektur & Teknologi
 
-1. **Frontend**: HTML5, CSS3 Grid/Flexbox, Vanilla JavaScript (Pointer Events & SpeechSynthesis API).
+1. **Frontend**: HTML, CSS Grid/Flexbox, Vanilla JavaScript (Pointer Events & SpeechSynthesis API).
 2. **Hosting & Script**: Google Apps Script (`doGet()` Web App Delivery).
 3. **Database Skor**: Google Forms & Google Sheets (`fetch` via headless `no-cors` request).
 4. **Assets**: External MP3 BGM hosted via GitHub Raw.

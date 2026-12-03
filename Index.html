@@ -17,8 +17,6 @@
       --yel: #ffd21f;
       color-scheme: light;
       box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -47,7 +45,10 @@
 
     html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
       height: 100%;
+      overflow: hidden;
     }
 
     body {
@@ -56,7 +57,8 @@
       font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 12px;
+      align-items: center;
+      padding: env(safe-area-inset-top, 8px) 8px env(safe-area-inset-bottom, 8px) 8px;
     }
 
     body::before {
@@ -73,37 +75,43 @@
 
     .plant {
       position: fixed;
-      font-size: 64px;
-      bottom: 34%;
+      font-size: clamp(36px, 8vw, 64px);
+      bottom: 25%;
       pointer-events: none;
+      z-index: 1;
     }
-    .plant.l { left: 2px; }
-    .plant.r { right: 2px; }
+    .plant.l { left: -6px; }
+    .plant.r { right: -6px; }
 
     .app {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 900px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 6px;
       position: relative;
-      min-height: calc(100vh - 24px);
+      padding: 8px 4px;
+      z-index: 2;
     }
 
     .title {
       text-align: center;
-      line-height: 1;
+      line-height: 1.05;
+      margin-top: 4px;
     }
     .title .a {
       display: block;
-      font-size: 28px;
+      font-size: clamp(20px, 5.5vw, 28px);
       font-weight: 900;
       color: #fff;
       text-shadow: 0 3px 0 #14336b, 0 0 12px rgba(20, 51, 107, .5);
     }
     .title .b {
       display: block;
-      font-size: 44px;
+      font-size: clamp(32px, 9vw, 44px);
       font-weight: 900;
       color: #ffd21f;
       letter-spacing: 1px;
@@ -111,45 +119,46 @@
     }
     .title .c {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 2px;
       background: #14336b;
       color: #fff;
       font-weight: 900;
-      font-size: 17px;
-      padding: 3px 16px;
+      font-size: clamp(13px, 3.8vw, 17px);
+      padding: 2px 14px;
       border-radius: 8px;
       border: 2px solid #4a73c4;
     }
     .title .d {
       display: block;
       width: max-content;
-      max-width: 100%;
-      margin: 6px auto 0;
+      max-width: 90%;
+      margin: 4px auto 0;
       background: var(--yel);
       color: var(--navy);
       font-weight: 800;
-      font-size: 13px;
-      padding: 3px 12px;
+      font-size: clamp(11px, 3vw, 13px);
+      padding: 2px 10px;
       border-radius: 6px;
     }
 
     .hud {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
     .note {
       flex: 1;
       background: var(--card);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 4px 8px;
+      text-align: center;
       box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
     }
     .note small {
       display: block;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
     }
-    .note b { font-size: 22px; }
+    .note b { font-size: clamp(18px, 5vw, 22px); }
 
     .stage {
       flex: 1;
@@ -157,21 +166,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      min-height: 190px;
+      gap: 8px;
+      min-height: 140px;
     }
     #msg {
-      min-height: 24px;
+      min-height: 20px;
+      font-size: clamp(13px, 3.5vw, 15px);
       font-weight: 700;
       text-align: center;
-      padding: 0 8px;
+      padding: 0 6px;
     }
     #msg.ok { color: var(--ok); }
     #msg.bad { color: var(--bad); }
 
     #item {
-      width: 160px;
-      padding: 16px 10px;
+      width: clamp(130px, 38vw, 160px);
+      padding: 12px 8px;
       background: var(--card);
       border-radius: 16px;
       text-align: center;
@@ -188,14 +198,14 @@
       z-index: 5;
     }
     #item.back { transition: transform .2s; }
-    #item .e { font-size: 64px; line-height: 1.1; }
-    #item .n { font-size: 17px; font-weight: 700; margin-top: 4px; }
+    #item .e { font-size: clamp(48px, 14vw, 64px); line-height: 1.1; }
+    #item .n { font-size: clamp(14px, 4vw, 17px); font-weight: 700; margin-top: 2px; }
 
     .bins {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 10px 6px 4px;
+      gap: 5px;
+      padding: 6px 4px 4px;
       border-radius: 12px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .45));
     }
@@ -215,61 +225,65 @@
       text-align: center;
     }
     .bin .lid {
-      height: 14px;
-      margin: 0 -3px;
-      border-radius: 6px 6px 3px 3px;
+      height: 12px;
+      margin: 0 -2px;
+      border-radius: 5px 5px 2px 2px;
       background: var(--d);
       position: relative;
     }
     .bin .lid::after {
       content: "";
       position: absolute;
-      left: 22%;
-      right: 22%;
-      top: 4px;
-      height: 5px;
-      border-radius: 3px;
+      left: 20%;
+      right: 20%;
+      top: 3px;
+      height: 4px;
+      border-radius: 2px;
       background: rgba(0, 0, 0, .55);
     }
     .bin .bd {
       background: var(--c);
       clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
-      padding: 8px 2px 14px;
+      padding: 6px 1px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      min-height: 112px;
+      gap: 1px;
+      min-height: 95px;
       font-weight: 800;
     }
     .bin .wh {
       display: flex;
       justify-content: space-between;
-      padding: 0 8px;
-      margin-top: -6px;
+      padding: 0 6px;
+      margin-top: -5px;
     }
     .bin .wh::before, .bin .wh::after {
       content: "";
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #222;
       border: 2px solid #777;
     }
-    .bin .i { font-size: 30px; }
-    .bin .l { font-size: 12px; }
+    .bin .i { font-size: clamp(22px, 6.5vw, 30px); }
+    .bin .l { font-size: clamp(10px, 2.8vw, 12px); }
     .bin small {
       font-weight: 400;
-      font-size: 10px;
-      line-height: 1.2;
-      padding: 0 6px;
+      font-size: 9px;
+      line-height: 1.1;
+      padding: 0 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .bin kbd {
       position: absolute;
       top: -2px;
-      right: 5px;
+      right: 3px;
       font: inherit;
-      font-size: 11px;
+      font-size: 10px;
       opacity: .85;
     }
 
@@ -278,33 +292,30 @@
     #b-b3        { --c: #d63a2a; --d: #a52618; }
     #b-residu    { --c: #737a83; --d: #565c64; }
 
-    @keyframes pulse { 50% { transform: scale(1.08); } }
-    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-
     .ov {
       position: absolute;
       inset: 0;
-      background: rgba(14, 26, 52, .88);
+      background: rgba(14, 26, 52, .92);
       color: #fff;
       border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       text-align: center;
-      padding: 24px;
+      padding: 16px;
       z-index: 10;
     }
     .ov[hidden] { display: none; }
-    .ov h1 { margin: 0; font-size: 34px; }
-    .ov p { margin: 0; max-width: 32ch; line-height: 1.45; }
+    .ov h1 { margin: 0; font-size: clamp(24px, 7vw, 34px); }
+    .ov p { margin: 0; max-width: 30ch; line-height: 1.35; font-size: clamp(13px, 3.6vw, 15px); }
 
     .ov button {
       font: inherit;
       font-weight: 800;
-      font-size: 18px;
-      padding: 10px 28px;
+      font-size: 16px;
+      padding: 10px 24px;
       border: 0;
       border-radius: 8px;
       background: var(--yel);
@@ -319,24 +330,35 @@
       flex-direction: column;
       gap: 8px;
       width: 100%;
-      max-width: 260px;
+      max-width: 250px;
     }
-    .who input {
+    .who input, .who select {
       font: inherit;
+      font-size: 14px;
+      font-weight: 600;
       padding: 10px 12px;
       border-radius: 8px;
       border: 0;
       width: 100%;
       background: #fff;
       color: #14284b;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
     }
-    .who input:focus-visible { outline: 3px solid var(--yel); }
+    .who select {
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%2314284b' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 30px;
+    }
+    .who input:focus-visible, .who select:focus-visible { outline: 3px solid var(--yel); }
     
     .err {
-      min-height: 18px;
+      min-height: 16px;
       color: #ffb4a8;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .row {
@@ -351,46 +373,42 @@
       color: #fff;
       box-shadow: none;
       border: 2px solid rgba(255, 255, 255, .6);
-      font-size: 15px;
-      padding: 6px 14px;
+      font-size: 13px;
+      padding: 6px 12px;
     }
 
     #hist { background: #0e1a34; }
 
     .hl {
       width: 100%;
-      max-width: 360px;
-      max-height: 50vh;
-      overflow: auto;
+      max-width: 340px;
+      max-height: 45vh;
+      overflow-y: auto;
       text-align: left;
-      font-size: 14px;
+      font-size: 13px;
     }
     .hl div {
       display: flex;
-      gap: 10px;
-      padding: 7px 4px;
+      gap: 8px;
+      padding: 6px 4px;
       border-bottom: 1px solid rgba(255, 255, 255, .2);
     }
-    .hl div span:first-child { width: 28px; opacity: .7; }
+    .hl div span:first-child { width: 24px; opacity: .7; }
     .hl div span:last-child { opacity: .7; }
 
     .sound-toggle {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(255,255,255,0.2);
+      top: 8px;
+      right: 8px;
+      background: rgba(255,255,255,0.25);
       border: none;
       color: #fff;
-      font-size: 20px;
+      font-size: 18px;
       border-radius: 50%;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       cursor: pointer;
       z-index: 20;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bin.ok, .bin.bad { animation: none; }
     }
   </style>
 </head>
@@ -405,8 +423,8 @@
     <div class="title">
       <span class="a">4 JENIS</span>
       <span class="b">SAMPAH</span>
-      <span class="c">DI PABRIK</span>
-      <span class="d">Biar nggak salah buang!</span>
+      <span class="c">DI LINGKUNGAN</span>
+      <span class="d">Biar Tidak Salah Buang!</span>
     </div>
 
     <div class="hud">
@@ -475,20 +493,20 @@
       
       <div class="who">
         <input id="nm" placeholder="Nama" maxlength="30" autocomplete="off" aria-label="Nama">
-        <input id="dp" list="dl" placeholder="Departemen" maxlength="30" autocomplete="off" aria-label="Departemen">
-        <datalist id="dl">
-          <option value="ACCOUNTING"></option>
-          <option value="BOD"></option>
-          <option value="CORPORATE PLANING"></option>
-          <option value="CR"></option>
-          <option value="EXIM"></option>
-          <option value="HRGA"></option>
-          <option value="LOGISTIK"></option>
-          <option value="MAINTENANCE"></option>
-          <option value="PRODUKSI"></option>
-          <option value="SALES"></option>
-          <option value="QC / QA"></option>
-        </datalist>
+        <select id="dp" aria-label="Departemen">
+          <option value="" disabled selected hidden>Pilih Departemen</option>
+          <option value="ACCOUNTING">ACCOUNTING</option>
+          <option value="BOD">BOD</option>
+          <option value="CORPORATE PLANING">CORPORATE PLANING</option>
+          <option value="CR">CR</option>
+          <option value="EXIM">EXIM</option>
+          <option value="HRGA">HRGA</option>
+          <option value="LOGISTIK">LOGISTIK</option>
+          <option value="MAINTENANCE">MAINTENANCE</option>
+          <option value="PRODUKSI">PRODUKSI</option>
+          <option value="SALES">SALES</option>
+          <option value="QC / QA">QC / QA</option>
+        </select>
       </div>
 
       <div class="err" id="err" aria-live="polite"></div>
@@ -516,66 +534,61 @@
     const ENTRY_SKOR = "entry.1825436246"; 
 
     /* ---------------------------------------------------------
-       2. EFEK SUARA VOICEOVER & BGM MP3 (DIRECT BASE64 INLINE)
+       2. EFEK SUARA VOICEOVER & BGM MP3 (GITHUB RAW PRELOAD)
        --------------------------------------------------------- */
+    const BGM_URL = "https://raw.githubusercontent.com/Lakyu-u/Pilah-Sampah/main/etc/BGM_GAME.MP3";
+
     let bgmAudio = new Audio();
+    bgmAudio.src = BGM_URL;
+    bgmAudio.preload = "auto";
     bgmAudio.loop = true;
-    bgmAudio.volume = 0.4;
     
-    let isBgmReady = false;
+    // Volume BGM 0.25 (25%) biar pas dan seimbang sama Voiceover
+    bgmAudio.volume = 0.25; 
     let isMuted = false;
 
-    // Load data audio saat halaman dimuat
-    function loadAudioData() {
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(function(base64Data) {
-            if (base64Data) {
-              bgmAudio.src = base64Data;
-              isBgmReady = true;
-              console.log("BGM Siap 100%!");
-              if (playing && !isMuted) bgmAudio.play();
-            } else {
-              console.error("File BGM_GAME.MP3 tidak ditemukan di Drive!");
-            }
-          })
-          .getBgmBase64();
-      }
-    }
+    // Preload otomatis saat user pertama kali interaksi (klik/tap layar)
+    const triggerAudioPreload = () => {
+      bgmAudio.load();
+      document.removeEventListener('pointerdown', triggerAudioPreload);
+      document.removeEventListener('keydown', triggerAudioPreload);
+    };
+    document.addEventListener('pointerdown', triggerAudioPreload);
+    document.addEventListener('keydown', triggerAudioPreload);
 
-    // VOICEOVER SPEECH SYNTHESIS (SUARA GOOGLE)
-    function speakText(text) {
+    // VOICEOVER SPEECH SYNTHESIS (INSTAN & TERUKUR)
+    function speakText(text, customRate = 1.3) {
       if (isMuted || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
+      window.speechSynthesis.cancel(); // Cancel suara lama biar gak delay
+      
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'id-ID';
-      utterance.volume = 1.0;
-      utterance.rate = 1.3;
-      utterance.pitch = 1.2;
+      utterance.volume = 1.0; 
+      utterance.rate = customRate; 
+      utterance.pitch = 1.1;  
+      
       window.speechSynthesis.speak(utterance);
     }
 
     function playOkSound() {
-      speakText("BAGUS!!!");
+      speakText("BAGUS!!!", 1.25);
     }
 
     function playBadSound() {
-      speakText("JANGAN SEMBARANGAN BUANG");
+      speakText("JANGAN SEMBARANGAN BUANG", 1.45);
     }
 
     function startBGM() {
       if (isMuted) return;
-      if (isBgmReady && bgmAudio.src) {
-        bgmAudio.currentTime = 0;
-        bgmAudio.play().catch(e => console.log("Audio ditahan browser:", e));
-      }
+      bgmAudio.currentTime = 0;
+      setTimeout(() => {
+        bgmAudio.play().catch(e => console.log("Audio play deferred:", e));
+      }, 0);
     }
 
     function stopBGM() {
-      if (bgmAudio.src) {
-        bgmAudio.pause();
-        bgmAudio.currentTime = 0;
-      }
+      bgmAudio.pause();
+      bgmAudio.currentTime = 0;
     }
 
     document.getElementById('sound-btn').onclick = () => {
@@ -589,11 +602,8 @@
       }
     };
 
-    // Jalankan pengunduhan data audio di latar belakang begitu web dibuka
-    loadAudioData();
-
     /* ---------------------------------------------------------
-       3. DATABASE ITEM SAMPAH
+       3. DATABASE ITEM SAMPAH & LOGIKA GAME
        --------------------------------------------------------- */
     const ITEMS = [
       ['🍌', 'Kulit pisang', 'organik'], ['🍎', 'Bonggol apel', 'organik'], ['🥚', 'Cangkang telur', 'organik'], 
@@ -861,7 +871,6 @@
     $('hx').onclick = () => { $('hist').hidden = true; };
 
     next();
-    fetchDriveAudio(); // Panggil pengunduhan URL BGM saat halaman pertama kali dibuka
   </script>
 
 </body>

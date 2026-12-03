@@ -1,6 +1,6 @@
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Pilah Sampah Pabrik')
+    .setTitle('Pilah Sampah')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
@@ -22,7 +22,7 @@ function getLeaderboard() {
       }
     }
     scores.sort(function(a, b) { return b.s - a.s; });
-    return scores.slice(0, 15);
+    return scores.slice(0, 10);
   } catch (e) {
     return [];
   }
